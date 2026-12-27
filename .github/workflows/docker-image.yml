@@ -54,6 +54,7 @@ jobs:
 
     - name: Pull image
       run: |
+        docker rmi $(docker images -aq)
         docker login -u $USERNAME -p $PASSWORD ${{ vars.TARGET_REGISTRY }}
         while IFS= read -r line || [ -n "$line" ]; do
             # 忽略空行与注释
